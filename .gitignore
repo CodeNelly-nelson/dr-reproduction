@@ -1,0 +1,25 @@
+# Data and generated artifacts (live on Google Drive, not in Git)
+data/raw/
+data/interim/
+data/processed/
+data/manifests/*.csv
+checkpoints/
+logs/
+results/
+experiments/runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

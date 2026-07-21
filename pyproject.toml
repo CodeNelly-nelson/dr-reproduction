@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dr-reproduction"
+version = "0.1.0"
+description = "Faithful reproduction of the Improved U-Net -> Lesion Weight Maps -> ViT+CBAM -> GCN -> KNN diabetic retinopathy diagnosis pipeline."
+requires-python = ">=3.11"
+dependencies = [
+    "tensorflow==2.15.0",
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "scikit-learn",
+    "opencv-python",
+    "matplotlib",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "mypy",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

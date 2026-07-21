@@ -1,0 +1,43 @@
+# base_config.yaml
+# Global configuration for the DR Reproduction project.
+# Corresponds to project rule: "Always use configuration variables, constants"
+# and the reproducibility requirement to fix all seeds explicitly.
+
+project_name: "dr-reproduction"
+
+# --- Reproducibility ---
+# ASSUMPTION (not specified in paper): the paper never states a random seed.
+# We fix one explicitly across Python, NumPy, and TensorFlow for reproducibility.
+seed: 42
+
+# --- Paths ---
+# In Colab, drive_root should be mounted at /content/drive/MyDrive/DR-Reproduction.
+# Locally (e.g. for unit tests), this can point to a temporary directory instead.
+paths:
+  drive_root: "/content/drive/MyDrive/DR-Reproduction"
+  data_root: "${paths.drive_root}/data"
+  raw_root: "${paths.data_root}/raw"
+  interim_root: "${paths.data_root}/interim"
+  processed_root: "${paths.data_root}/processed"
+  manifests_root: "${paths.data_root}/manifests"
+  checkpoints_root: "${paths.drive_root}/checkpoints"
+  logs_root: "${paths.drive_root}/logs"
+  results_root: "${paths.drive_root}/results"
+  experiments_root: "${paths.drive_root}/experiments"
+
+# --- Archive locations (as uploaded by the user) ---
+archives:
+  idrid_segmentation: "${paths.drive_root}/idrid_segemention.zip"
+  idrid_disease_grading: "${paths.drive_root}/idrid_disease_grading.zip"
+  aptos2019: "${paths.drive_root}/aptos2019-blindness-detection.zip"
+
+# --- Hardware / software ---
+# ASSUMPTION (not specified in paper): exact TensorFlow version. Pinned for reproducibility.
+software:
+  tensorflow_version: "2.15.0"
+  python_version: "3.11"
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  log_to_file: true

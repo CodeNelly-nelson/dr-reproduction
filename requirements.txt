@@ -1,0 +1,9 @@
+tensorflow==2.15.0
+numpy
+pandas
+pyyaml
+scikit-learn
+opencv-python
+matplotlib
+
+# Dev/test dependencies (install separately in local dev: pip install -r requirements-dev.txt)

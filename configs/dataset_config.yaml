@@ -1,0 +1,44 @@
+# dataset_config.yaml
+# Per-dataset split configuration, encoding the split-strategy decisions
+# resolved in docs/assumptions_log.md.
+
+datasets:
+  idrid_segmentation:
+    name: "idrid_segmentation"
+    raw_subdir: "idrid_segmentation"
+    expected_total_images: 81
+    split:
+      # ASSUMPTION: the paper's "80/10/10" is not reconcilable with IDRiD's
+      # official 54-train/27-test boundary. We preserve the official
+      # boundary (comparable to published IDRiD baselines) and subdivide
+      # only the 54 official training images into train/val.
+      strategy: "official_locked"
+      train_fraction: 0.85   # applied within the 54 official training images
+      val_fraction: 0.15     # applied within the 54 official training images
+      test_fraction: 0.0     # unused: official 27-image test set is used directly
+
+  idrid_disease_grading:
+    name: "idrid_disease_grading"
+    raw_subdir: "idrid_disease_grading"
+    expected_total_images: 516
+    split:
+      # Official 413/103 train/test split matches the paper's total (516)
+      # exactly, so it is preserved as-is. We further carve a small
+      # validation set out of the 413 official training images.
+      strategy: "official_locked"
+      train_fraction: 0.85   # applied within the 413 official training images
+      val_fraction: 0.15     # applied within the 413 official training images
+      test_fraction: 0.0     # unused: official 103-image test set is used directly
+
+  aptos2019:
+    name: "aptos2019"
+    raw_subdir: "aptos2019"
+    expected_total_images: 3662
+    split:
+      # APTOS ships no official validation/test split usable for this
+      # project (its "test_images/" folder is an unlabeled Kaggle
+      # leaderboard set). We compute a stratified split ourselves.
+      strategy: "stratified_random"
+      train_fraction: 0.70
+      val_fraction: 0.15
+      test_fraction: 0.15
